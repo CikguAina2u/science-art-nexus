@@ -1,4 +1,5 @@
 <!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Garis Jari</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#101b28">
 <style>
 :root{--bg:#f4f7fb;--ink:#14263d;--card:#fff;--a:#1f5eff;--h:#ffd23f}
 @media(prefers-color-scheme:dark){:root{--bg:#101b28;--ink:#eaf1fb;--card:#1a2a3d;--a:#7ea2ff}}
@@ -42,4 +43,5 @@ body:not(:has(#main.on)) #game{display:none}
 const game=document.createElement("div");game.id="game";
 game.append($("stat"),$("q"),$("opts"));$("stage").append(game);
 $("start").addEventListener("click",()=>$("stage").scrollIntoView());
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script></html>
