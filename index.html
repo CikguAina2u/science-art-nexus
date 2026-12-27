@@ -1,0 +1,35 @@
+<!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Garis Jari</title>
+<style>
+:root{--bg:#f4f7fb;--ink:#14263d;--card:#fff;--a:#1f5eff;--h:#ffd23f}
+@media(prefers-color-scheme:dark){:root{--bg:#101b28;--ink:#eaf1fb;--card:#1a2a3d;--a:#7ea2ff}}
+body{margin:0 auto;max-width:640px;padding:16px;font:16px system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1{margin:0;border-bottom:8px dashed var(--h)}
+button,input,.file{font:inherit;padding:10px 14px;margin:4px 2px;border:2px solid var(--a);border-radius:8px;background:var(--card);color:var(--ink)}
+section{display:none}section.on{display:block}
+#stage{position:relative;background:#000;min-height:220px}video{width:100%;display:block;transform:scaleX(-1)}
+#dot{position:fixed;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--h);border:3px solid #000;pointer-events:none;display:none}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#opts button{padding:24px}
+#q{width:100%;background:var(--card);color:var(--ink)}td,th{padding:6px 10px;text-align:left}
+</style>
+<h1>Garis Jari</h1><p>Pendidikan Seni Visual Tingkatan 1</p>
+<nav><button data-t="imbas">Imbas lukisan</button><button data-t="main">Main</button><button data-t="guru">Guru</button></nav>
+<div id="stage"><video id="v" autoplay playsinline muted></video></div>
+<button id="cam">Hidupkan kamera</button> <span id="msg" role="status"></span>
+
+<section id="imbas" class="on">
+<p>Lukis satu garisan gelap pada kertas putih. Penuhkan bingkai dengan kertas.</p>
+<button id="scan">Imbas sekarang</button><label class="file">Pilih gambar <input id="file" type="file" accept="image/*"></label>
+<h2 id="res">Sedia mengimbas</h2></section>
+
+<section id="main">
+<input id="nama" placeholder="Nama" maxlength="40"><input id="kelas" placeholder="Kelas" maxlength="20">
+<button id="start">Mula 8 soalan</button>
+<p id="stat">Halakan jari telunjuk pada jawapan dan tahan 0.6 saat, atau tekan.</p>
+<svg id="q" viewBox="0 0 300 100" role="img" aria-label="Garisan soalan"></svg><div id="opts"></div></section>
+
+<section id="guru">
+<input id="email" type="email" placeholder="E-mel guru"><input id="pw" type="password" placeholder="Kata laluan">
+<button id="login">Log masuk</button><table id="tbl"></table></section>
+<div id="dot"></div><canvas id="c" hidden></canvas>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script></html>
