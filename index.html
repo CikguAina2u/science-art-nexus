@@ -10,6 +10,12 @@ section{display:none}section.on{display:block}
 #dot{position:fixed;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--h);border:3px solid #000;pointer-events:none;display:none}
 #opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#opts button{padding:24px}
 #q{width:100%;background:var(--card);color:var(--ink)}td,th{padding:6px 10px;text-align:left}
+body:has(#main.on) #stage{min-height:440px}
+body:has(#main.on) video{position:absolute;inset:0;height:100%;object-fit:cover}
+#game{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:8px}
+body:not(:has(#main.on)) #game{display:none}
+#game p,#game #q{margin:0;background:#000a;color:#fff;border-radius:8px;text-align:center}
+#game #q{height:110px}
 </style>
 <h1>Garis Jari</h1><p>Pendidikan Seni Visual Tingkatan 1</p>
 <nav><button data-t="imbas">Imbas lukisan</button><button data-t="main">Main</button><button data-t="guru">Guru</button></nav>
@@ -32,4 +38,8 @@ section{display:none}section.on{display:block}
 <button id="login">Log masuk</button><table id="tbl"></table></section>
 <div id="dot"></div><canvas id="c" hidden></canvas>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js"></script><script src="app.js"></script></html>
+<script src="config.js"></script><script src="app.js"></script><script>
+const game=document.createElement("div");game.id="game";
+game.append($("stat"),$("q"),$("opts"));$("stage").append(game);
+$("start").addEventListener("click",()=>$("stage").scrollIntoView());
+</script></html>
