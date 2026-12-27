@@ -1,3 +1,2 @@
-// Ganti dengan nilai projek Supabase anda. Guna anon/publishable key SAHAJA.
-const SUPABASE_URL = "";
-const SUPABASE_KEY = "";
+const SUPABASE_URL = "https://hfsdldmqvsvjzetynrsy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_DbdtK6160IZYQ7VbjN3vcw_a0AQ6lgz";
